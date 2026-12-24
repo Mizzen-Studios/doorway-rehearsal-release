@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createTicketStore} from '../shared-ticket.mjs';
+import {examples} from '../public/lab-model.mjs';
+test('guest snapshots contain only applied state; stale or unauthorized updates do not replace it',()=>{
+ const store=createTicketStore(), proposal={...examples.arts,published:[],appliedExpiry:[],down:['Foyer ramp']};
+ const [created,first]=store.write(proposal);
+ assert.equal(created,201);
+ assert.equal(store.get(first.id).down,undefined);
+ assert.equal(store.get(first.id).key,undefined);
+ const change={...proposal,published:['Foyer ramp'],appliedExpiry:[['Gate attendant',20]],expected:1};
+ assert.equal(store.write(change,first.id)[0],409);
+ const [updated,next]=store.write({...change,key:first.key},first.id);
+ assert.equal(updated,200);
+ assert.equal(next.revision,2);
+ assert.equal(store.write({...proposal,key:first.key,expected:1},first.id)[0],409);
+ assert.deepEqual(store.get(first.id).published,['Foyer ramp']);
+ assert.deepEqual(store.get(first.id).appliedExpiry,[['Gate attendant',20]]);
+ assert.throws(()=>store.write({...change,key:first.key,expected:2,published:['typo']},first.id),/not in/);
+ assert.equal(store.get(first.id).revision,2);
+ assert.equal(store.write({...change,key:first.key,expected:2,venue:'Changed'},first.id)[0],409);
+ const [,second]=store.write(proposal);
+ assert.notEqual(second.id,first.id);
+ assert.equal(store.get(second.id).revision,1);
+ assert.equal(createTicketStore().get(first.id),undefined);
+});

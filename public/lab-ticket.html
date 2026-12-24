@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314504c'/%3E%3Cpath d='M8 27V6h16v21M18 17h3' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<title>Doorway Rehearsal · Guest ticket</title>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./lab.css">
+<body class="lab">
+<header><strong>Doorway Rehearsal</strong><span>Fictional drill · not real access guidance</span></header>
+<main class="guest-lab">
+ <p class="lab-index">Guest ticket</p>
+ <h1 id="guest-venue">Check your trip</h1>
+ <section class="lab-sheet lab-ticket" aria-label="Trip decision">
+  <p id="timing-pending" role="status" hidden><strong>Trip not yet checked for these times.</strong> Recheck before relying on earlier directions.</p>
+  <div id="checked-guidance">
+  <div class="guest-verdict" role="status" aria-atomic="true"><p id="change-summary" class="meta" hidden></p><p id="ticket-status" tabindex="-1">Checking this rehearsal ticket…</p><p id="guest-next" class="meta"></p></div>
+  <ul id="journey" aria-label="Destination status"></ul>
+  <section id="earlier-comparison" aria-label="Compare arrival options" hidden>
+   <dl><dt>Current plan</dt><dd id="current-arrival"></dd><dt>Earlier option</dt><dd id="earlier-arrival"></dd></dl>
+   <p id="earlier-reason" class="meta"></p>
+   <button id="try-earlier" type="button" class="secondary" aria-describedby="earlier-reason"></button>
+   <button id="keep-arrival" type="button" class="secondary" hidden>Keep my arrival and prepare a question</button>
+  </section>
+  <p id="venue-reply" class="meta" hidden></p>
+  <details id="guest-question" hidden>
+   <summary>Prepare a question for the venue</summary>
+   <label for="venue-question">Question to copy</label>
+   <textarea id="venue-question" rows="4" readonly></textarea>
+   <button type="button" id="copy-question">Copy question</button>
+   <p id="copy-feedback" role="status"></p>
+   <p class="meta">Nothing is sent. No contact details or guest data are collected.</p>
+  </details>
+  </div>
+  <button id="add-destination-time" class="secondary" type="button" hidden>Add time to reach your destinations</button>
+  <p id="event-hours" class="meta"></p>
+  <form id="clock-form" hidden><p>Enter your arrival and travel times to customise this check.</p><label for="clock-arrival">Arrival on the venue clock (HH:MM)</label>
+  <input id="clock-arrival" type="text" maxlength="5" placeholder="18:49" required>
+  <details id="transfer-settings" open><summary>Travel time to each required destination</summary>
+   <p class="meta">Estimate minutes from the venue entrance. Use zero only if no extra travel time is needed. If you don’t know the times, check the entrance only.</p>
+   <div id="transfer-fields"></div>
+   <div id="timing-inline" hidden><p role="status">Timing changed. The previous result has not been updated.</p><button id="recheck-trip" class="secondary" type="button">Recheck trip</button></div>
+  </details>
+  <label for="visit-buffer">Extra minutes the routes need to stay confirmed</label>
+  <input id="visit-buffer" type="number" min="0" max="30" step="1" value="0" required>
+  <p class="meta">This adds the same extra time to every destination check.</p>
+  <button type="submit">Check clock time</button>
+  <button id="check-entrance-only" class="secondary" type="submit" formnovalidate>Check arrival only</button>
+  <p id="clock-feedback" role="alert"></p></form>
+  <div id="delay-options" hidden>
+   <p id="delay-label" class="meta">Running late? Recheck your arrival:</p>
+   <div class="lab-actions" role="group" aria-labelledby="delay-label">
+    <button type="button" class="secondary" id="delay-5">5 minutes later</button>
+    <button type="button" class="secondary" id="delay-15">15 minutes later</button>
+   </div>
+  </div>
+  <p id="delay-limit" class="meta" hidden>To check an arrival beyond this rehearsal window, ask the venue.</p>
+  <details><summary>Use minutes after event start instead</summary>
+  <button type="button" class="secondary" id="event-start">Choose event start</button>
+  <label for="arrival"><strong>Expected arrival</strong></label>
+  <input type="range" id="arrival" min="0" max="120" value="0">
+  <form id="arrival-form"><label for="exact-minute">Or enter arrival minutes</label>
+  <div class="arrival-fields"><input id="exact-minute" type="number" min="0" max="120" step="1" required><button type="submit">Check arrival</button></div></form>
+  <output id="arrival-label" for="arrival">At event start</output>
+  </details>
+ </section>
+ <footer id="guest-revision" class="meta"></footer>
+</main>
+<script type="module" src="./lab-ticket.mjs"></script>
+</body></html>

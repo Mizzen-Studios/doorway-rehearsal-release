@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314504c'/%3E%3Cpath d='M8 27V6h16v21M18 17h3' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<title>Doorway Rehearsal · Venue Lab</title>
+<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./lab.css">
+<body class="lab">
+<a class="skip" href="#lab-main">Skip to content</a>
+<header><strong>Doorway Rehearsal</strong><span class="lab-disclaimer">Fictional drill · not real access guidance</span></header>
+<main id="lab-main">
+
+
+<section class="lab-intro">
+ <h1>Find the access gap before doors open</h1>
+ <p>If the lift fails, can a wheelchair user reach the accessible toilet by 18:50?</p>
+ <div class="phone-pair">
+  <section aria-label="Organiser phone"><h2>Organiser</h2><p id="phone-organiser">Lakeside Cinema · Main lift open</p></section>
+  <section aria-label="Guest phone"><h2>Guest</h2><p id="phone-guest" role="status">Can I reach the screen and the accessible toilet?</p></section>
+ </div>
+ <div class="guided-actions"><button id="play-rehearsal" type="button">Play the rehearsal</button><a href="#rehearsal">Build your own venue</a> <a id="audit-jump" href="#pre-event-audit">Pre-event audit</a></div>
+</section>
+<section id="cloud-panel" class="lab-sheet" hidden aria-labelledby="cloud-title">
+ <h2 id="cloud-title">Online guest links</h2>
+ <a id="demo-link" hidden target="_blank" rel="noopener noreferrer">Open a live cross-device guest link</a>
+ <form hidden><label>Email <input name="email" type="email" autocomplete="username" required></label>
+ <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+ <button>Organiser sign in</button></form>
+ <button id="cloud-signout" hidden>Sign out</button>
+ <p role="status"></p>
+ <details><summary>Publication history</summary><ol></ol></details>
+</section>
+<section class="lab-sheet guided" aria-labelledby="guided-title">
+ <h2 id="guided-title" tabindex="-1">One lift, two routes</h2>
+ <fieldset id="guided-arrival"><legend>Guest arrival (venue time)</legend>
+  <label><input type="radio" name="guided-minute" value="19" checked> 18:49</label>
+  <label><input type="radio" name="guided-minute" value="20"> 18:50</label>
+ </fieldset>
+ <div id="guided-result" role="status" aria-atomic="true">
+  <div class="guided-now"><strong id="guided-ticket"></strong><ul id="guided-guest-directions"></ul></div>
+ </div>
+ <div class="guided-actions">
+  <button type="button" id="guided-next">Take the lift out of service</button>
+  <button type="button" class="secondary" id="guided-reset" hidden>Restart drill</button>
+ </div>
+ <section id="guided-choice" aria-labelledby="guided-choice-title" hidden>
+  <h3 id="guided-choice-title" tabindex="-1">Would you leave home now?</h3>
+  <p>You can only arrive at <strong>18:49</strong>. You need the accessible toilet, one minute from the entrance. The keyholder is confirmed until <strong>18:50</strong>, not including 18:50.</p>
+  <div class="guided-actions">
+   <button type="button" id="guided-set-out" class="secondary">Leave now</button>
+   <button type="button" id="guided-check-first" class="secondary">Check with the venue first</button>
+  </div>
+  <p id="guided-choice-answer" tabindex="-1" hidden></p>
+ </section>
+ <p class="meta" id="guided-story">Both routes start confirmed. The box office has its own street entrance.</p>
+ <section id="guided-boundary" aria-labelledby="guided-boundary-title" hidden>
+  <h3 id="guided-boundary-title">What changes in one minute?</h3>
+  <div class="guided-board" id="guided-boundary-results"></div>
+ </section>
+ <p><strong>Manual notice:</strong> <span id="guided-notice"></span></p>
+ <p class="meta" id="guided-audit"></p>
+ <table id="guided-compare" hidden>
+  <caption>Required routes at each arrival (venue time)</caption>
+  <thead><tr><th scope="col">Arrival and destination</th><th scope="col">Applied ticket</th><th scope="col">Manual notice</th></tr></thead>
+  <tbody id="guided-compare-body"></tbody>
+ </table>
+ <button type="button" class="secondary" id="guided-feedback" aria-expanded="false" aria-controls="guided-audit guided-notice-action" hidden>Reveal notice feedback</button>
+ <p id="guided-notice-action" class="meta" hidden></p>
+ <details id="guided-editor" hidden><summary>Edit the manual notice</summary>
+  <p>Try the edits before revealing feedback. Use the applied directions and the venue’s confirmation, then compare the two arrivals.</p>
+  <form id="guided-screen-form">
+   <label for="guided-screen-route">Screen direction</label>
+   <select id="guided-screen-route"><option value="0">Lobby lift</option><option value="1" selected>Side ramp → Usher</option><option value="2">Street ramp</option></select>
+   <button type="submit" class="secondary">Save screen direction</button>
+  </form>
+  <form id="guided-cutoff-form">
+   <label for="guided-toilet-cutoff">Toilet cutoff (HH:MM, exclusive; blank means no cutoff)</label>
+   <input id="guided-toilet-cutoff" maxlength="5">
+   <button type="submit" class="secondary">Save toilet cutoff</button>
+  </form>
+  <p id="guided-edit-status" role="status"></p>
+ </details>
+ <fieldset id="guided-reply" hidden>
+  <legend>Rehearse the venue’s answer</legend>
+  <p class="meta">For a guest arriving at 18:50, compare two possible confirmations of the courtyard route to the accessible toilet.</p>
+  <button type="button" class="secondary" id="reply-short">Confirm until 18:50</button>
+  <button type="button" class="secondary" id="reply-long">Confirm until 19:00</button>
+  <p id="reply-status" role="status"></p>
+ </fieldset>
+ <fieldset id="guided-fallback" hidden>
+  <legend>What if the usher leaves too?</legend>
+  <p>The lift stays out. Test two proposed routes to the screen at the selected arrival. Choose a proposal to reveal both outcomes. Neither changes the guest ticket.</p>
+  <button type="button" class="secondary" id="guided-reuse" aria-pressed="false">Try another route with the usher</button>
+  <button type="button" class="secondary" id="guided-independent" aria-pressed="false">Try an independent street ramp</button>
+  <div class="guided-board" id="guided-fallback-board" hidden>
+   <div><strong>Needs the usher</strong><p id="guided-reuse-outcome"></p></div>
+   <div><strong>Independent ramp</strong><p id="guided-ramp-outcome"></p></div>
+  </div>
+  <p id="guided-fallback-result" role="status" aria-atomic="true"></p>
+  <div id="guided-ramp-controls" hidden>
+   <label><input id="guided-verify-ramp" type="checkbox"> Confirm the street ramp in this simulation</label>
+   <button id="guided-apply-ramp" type="button" disabled>Apply checked ramp to practice ticket</button>
+   <p id="guided-ramp-status" role="status"></p>
+  </div>
+ </fieldset>
+ <details id="guided-routes"><summary>See both versions’ route details</summary><ul id="guided-list"></ul></details>
+ <div id="guided-share" hidden>
+  <p class="meta" id="guided-share-copy">Optional: open the local guest link before the outage and leave it open. Advancing the drill updates the same link. Restarting starts a separate drill.</p>
+  <button type="button" class="secondary" id="guided-create">Create this cinema’s guest ticket</button>
+  <a id="guided-link" target="_blank" rel="noopener" hidden>Open this cinema ticket as a guest (new tab)</a>
+  <button type="button" id="guided-close" hidden>Close guest link</button>
+  <p id="guided-share-status" role="status" class="meta"></p>
+ </div>
+ <p><button type="button" class="secondary" id="guided-continue" hidden>Continue this cinema drill in Venue Lab</button></p>
+</section>
+<section class="lab-control lab-sheet" id="rehearsal">
+ <div><label for="sample">Practice venue</label><select id="sample"><option value="learning">Digital skills class</option><option value="arts">Arts centre matinee</option><option value="custom">Custom / imported</option></select></div>
+ <details id="pre-event-audit">
+ <summary>Pre-event access audit</summary>
+ <p>Run a disruption against the draft. Nothing is shared with guests.</p>
+ <form id="pre-event-form">
+  <label>Guest profile <select id="audit-profile"><option value="0">At the entrance</option><option value="1">One minute more to each destination</option><option value="5">Five minutes more to each destination</option></select></label>
+  <label>Arrival (minutes after event start) <input id="audit-arrival" type="number" min="0" max="120" value="19" required></label>
+  <label>First disruption <select id="audit-first"></select></label>
+  <label>Second disruption <select id="audit-second"></select></label>
+  <button>Run access audit</button>
+ </form>
+ <ul id="audit-results" aria-live="polite"></ul>
+</details>
+<div><strong id="place"></strong><p id="required" class="meta"></p></div>
+ <details id="setup">
+  <summary>Edit the venue plan</summary>
+  <form id="editor">
+   <label for="venue">Fictional venue and event</label><input id="venue" maxlength="100" required>
+   <label for="venue-start">Event start (venue clock)</label><input id="venue-start" type="time" required>
+   <p class="meta" id="builder-help">Add destinations and mark what the guest must reach. For each route, list the checks it needs. Reuse a check name exactly when several routes depend on it. Put preferred routes first.</p>
+   <div id="plan-builder" aria-describedby="builder-help"></div>
+   <button type="button" class="secondary" id="add-destination">Add destination</button>
+   <button type="button" class="secondary" id="clear-builder">Start with a blank plan</button>
+   <datalist id="known-checks"></datalist>
+   <details id="plan-text"><summary>Use compact route syntax instead</summary>
+   <label for="route-plan">Route plan</label>
+   <p class="meta" id="syntax">One destination per line. Use <code>:</code> after its name, <code>+</code> between checks on one path, and <code>|</code> between alternative paths. List the preferred path first.</p>
+   <textarea id="route-plan" aria-describedby="syntax" rows="5" maxlength="5000" spellcheck="false"></textarea>
+   <label for="required-plan">Guest needs these destinations</label><input id="required-plan" maxlength="500">
+   <p class="meta">Use the exact destination names joined with <code>+</code>. Applying a plan starts a new local rehearsal.</p>
+   </details>
+   <button>Apply fictional plan</button>
+   <p id="editor-error" class="caution" role="alert"></p>
+  </form>
+ </details>
+</section>
+<section class="lab-sheet incident-bar" aria-label="Incident comparison">
+ <div class="lab-clock"><label for="minute"><strong>Simulated arrival</strong></label><input id="minute" type="range" min="0" max="120" value="0"><output id="minute-label" for="minute">At event start</output><form id="desk-clock-form"><label for="desk-clock">Arrival on venue clock (HH:MM)</label><input id="desk-clock" maxlength="5" required><button type="submit">Preview arrival</button><p id="desk-clock-feedback" role="status"></p></form></div>
+ <div><strong>Original notice</strong><p id="quick-original"></p></div>
+ <div><strong>Proposed change</strong><p id="quick-draft"></p></div>
+ <div><strong>Practice ticket now</strong><p id="quick-current"></p></div>
+ <section id="apply-review" aria-labelledby="apply-review-title">
+  <h3 id="apply-review-title">What would Apply change?</h3>
+  <details id="apply-trip">
+   <summary>Rehearse one guest’s whole trip</summary>
+   <p class="meta">Uses the simulated arrival above. Enter travel minutes to each destination and any extra allowance. The check uses each estimated destination time plus the allowance. These estimates stay on this desk and do not change the guest ticket.</p>
+   <label for="apply-trip-buffer">Extra minutes the routes need to stay confirmed</label>
+   <input id="apply-trip-buffer" type="number" min="0" max="30" step="1" value="0" required>
+   <div id="apply-trip-fields"></div>
+  </details>
+  <div id="apply-trip-result" role="status"></div>
+  <p class="meta">The windows below use venue arrival only. The guest ticket stays unchanged until you apply.</p>
+  <p id="apply-review-summary" role="status"></p>
+  <ol id="apply-review-windows" aria-label="Changed arrival windows"></ol>
+  <div class="lab-actions"><button class="secondary" id="outage">Run sample incident</button><button id="apply">Apply to this practice ticket</button></div>
+ </section>
+ <section id="applied-now" aria-labelledby="applied-now-title">
+  <h3 id="applied-now-title">What are guests seeing now?</h3>
+  <div id="applied-now-summary" role="status" tabindex="-1">
+   <p id="applied-now-revision" class="meta"></p>
+   <p id="applied-now-status"></p>
+   <p id="applied-now-next"></p>
+  </div>
+ </section>
+</section>
+<div class="lab-grid">
+ <section class="lab-sheet lab-console" aria-labelledby="sim-title">
+  <h2 id="sim-title">1. Rehearse a failure</h2>
+  <p>Uncheck anything the venue can no longer rely on. Check it again to simulate a verified recovery. A timed check must also be valid at arrival.</p>
+  <fieldset class="lab-checks"><legend>Checks confirmed in rehearsal</legend><div id="checks"></div></fieldset>
+  <div class="lab-actions"><button class="secondary" id="reset">Confirm all simulated checks</button></div>
+  <div id="impact" role="status"></div>
+  <div id="changes"></div>
+  <div id="recovery"></div>
+  <details id="expiry-settings"><summary>Set a check’s expiry</summary>
+   <p class="meta">Test staffing or temporary equipment that ends before a guest arrives. Expiry takes effect at the chosen rehearsal minute.</p>
+   <form id="expiry-form">
+    <label for="expiry-check">Check</label><select id="expiry-check"></select>
+    <label for="expiry-minute">Valid until minute (1–120)</label><input id="expiry-minute" type="number" value="30" min="1" max="120" required>
+    <label for="expiry-clock">Or enter cutoff on venue clock (HH:MM)</label><input id="expiry-clock" maxlength="5">
+    <button>Set expiry in draft</button><button type="button" id="expiry-clear" class="secondary">Remove draft expiry</button>
+   </form><p id="expiry-feedback" role="status"></p><ul id="expiry-list"></ul>
+  </details>
+  <details id="reply-editor"><summary>Stage a simulated venue reply</summary>
+   <p class="meta">Record one named check. The draft preview above shows what it changes at the selected arrival. Apply to send the update to your local rehearsal ticket.</p>
+   <form id="reply-form">
+    <label for="reply-check">Check in the reply</label><select id="reply-check"></select>
+    <label for="reply-kind">Venue answer</label><select id="reply-kind"><option value="unknown">Still unconfirmed</option><option value="confirmed">Confirmed until a cutoff</option></select>
+    <label for="reply-clock">Cutoff on the venue clock (HH:MM)</label><input id="reply-clock" maxlength="5" disabled>
+    <button>Stage reply in draft</button>
+   </form><p id="reply-preview" role="status"></p>
+  </details>
+  <section id="custom-walkthrough" aria-labelledby="custom-walkthrough-title" hidden>
+  <h3 id="custom-walkthrough-title">Rehearse this venue in two tabs</h3>
+  <ol>
+   <li id="custom-baseline"></li>
+   <li>Choose a confirmed check to fail. Preview the draft before applying it.</li>
+   <li>After Apply, compare the guest result before and at a cutoff.</li>
+  </ol>
+  <label for="custom-failure">Check to fail in the draft</label>
+  <select id="custom-failure"></select>
+  <button id="custom-stage" type="button" class="secondary">Stage this failure</button>
+  <p id="custom-comparison" role="status"></p>
+  <h4>Applied cutoff timeline</h4>
+  <p id="custom-boundary" role="status"></p>
+  <ol id="custom-timeline" aria-label="Applied cutoff timeline"></ol>
+  <button id="custom-expiry" type="button" class="secondary">Open draft expiry editor</button>
+ </section>
+ <div id="local-share" hidden>
+  <h3>Test the guest link</h3>
+  <p class="meta" id="lab-share-copy">Open a second browser on this machine. It sees only the applied ticket, never your draft. This fictional link expires when the server stops.</p>
+  <button type="button" class="secondary" id="share">Create local guest ticket</button>
+  <a id="guest-link" target="_blank" rel="noopener" hidden>Open local guest ticket (new tab)</a>
+  <button type="button" id="close-link" hidden>Close guest link</button>
+  <p id="share-status" role="status"></p>
+ </div>
+ <p class="meta">Nothing goes to real guests.</p>
+ </section>
+ <section class="lab-sheet lab-ticket" aria-labelledby="ticket-title">
+  <p class="lab-index">Guest view · fictional</p><h2 id="ticket-title">2. Decide before travel</h2>
+  <p id="revision" class="meta"></p><div id="ticket-status" role="status"></div><ul id="journey"></ul>
+  <details><summary>Compare with the original notice</summary><p id="compare"></p><ul id="original"></ul></details>
+ </section>
+</div>
+<section class="lab-sheet" aria-labelledby="manual-title">
+ <h2 id="manual-title">What would a manual notice say?</h2>
+ <p>Start both versions from the same applied routes and time limits. Then change a check or the arrival time above. The manual notice keeps each entry until you edit it; a time limit written on the notice still counts.</p>
+ <button id="start-notice" type="button" class="secondary">Copy current ticket to start comparison</button>
+ <div id="manual-panel" hidden>
+  <label for="notice-scope">Compare directions at</label>
+  <select id="notice-scope"><option value="arrival">Venue arrival only</option><option value="trip">Whole trip (use the travel and allowance above)</option></select>
+  <p id="notice-audit" role="status"></p>
+  <div id="notice-results" class="lab-grid">
+   <div><h3>Manual notice</h3><p id="manual-decision"></p><ul id="manual-routes"></ul></div>
+   <div><h3>Applied practice ticket</h3><p id="compared-decision"></p><ul id="compared-routes"></ul></div>
+  </div>
+  <details><summary>Edit manual notice</summary>
+   <form id="notice-editor"><div id="notice-fields"></div><button>Save manual notice</button></form>
+  </details>
+  <p class="meta">Counts are simulated route claims and changed entries, not real journeys or staff time. The applied checks define the scenario for both versions.</p>
+ </div>
+</section>
+<section class="lab-sheet" aria-labelledby="preflight">
+ <h2 id="preflight">Stress-test the venue plan</h2>
+ <p>Find shared dependencies before the event. The checklist estimates isolated failures against an assumed all-checked plan. Adding a failure below preserves all current unchecked conditions.</p>
+ <details><summary>Open the failure checklist</summary><ul id="matrix"></ul></details>
+ <details>
+  <summary>Find failures that defeat the fallback together</summary>
+  <p>Assumes every other check is confirmed. A pair is listed only when it blocks a required destination that either failure alone would leave reachable. Three or more failures are not tested here.</p>
+  <p id="pair-summary"></p>
+  <div id="pair-controls" hidden>
+   <label for="pair-choice">Failure pair and blocked destinations</label>
+   <select id="pair-choice"></select>
+   <button id="stage-pair" type="button" class="secondary">Add both failures to draft</button>
+   <p class="meta">Keeps existing unchecked conditions. Does not update the guest ticket.</p>
+   <form id="fallback-test">
+    <h3>Test a proposed fallback</h3>
+    <p>Compare at the current arrival with the same failure pair and all current draft conditions. New checks are assumed confirmed only for this what-if. Existing checks keep their current status and cutoff.</p>
+    <label for="fallback-destination">Destination to improve</label>
+    <select id="fallback-destination"></select>
+    <label for="fallback-checks">Checks on the proposed route (one per line)</label>
+    <textarea id="fallback-checks" maxlength="520" rows="3" required placeholder="Street ramp"></textarea>
+    <button type="submit">Compare with proposed fallback</button>
+    <p id="fallback-result" role="status"></p>
+    <button id="fallback-rehearse" type="button" class="secondary" hidden>Rehearse this proposal</button>
+    <section id="fallback-replay" hidden aria-labelledby="fallback-replay-title">
+     <h4 id="fallback-replay-title" tabindex="-1">Private fallback rehearsal</h4>
+     <p id="fallback-replay-scope"></p>
+     <fieldset id="fallback-verifications">
+      <legend>Confirm new checks for this rehearsal only</legend>
+      <div id="fallback-verify-list"></div>
+     </fieldset>
+     <button type="button" id="fallback-copy" class="secondary">Copy proposal to draft</button>
+     <p id="fallback-replay-result" role="status" aria-atomic="true"></p>
+    </section>
+   </form>
+  </div>
+ </details>
+</section>
+<section class="lab-sheet" aria-labelledby="replay">
+ <h2 id="replay">Replay this drill</h2>
+ <p>Save the fictional venue, rehearsal and practice ticket as a local file. Open it later to reproduce the same decision.</p>
+ <button id="export">Download drill</button>
+ <label for="import">Open a saved drill</label><input id="import" type="file" accept=".json,application/json">
+ <p id="feedback" role="status"></p>
+</section>
+
+</main>
+<footer>Fixture labels describe simulated checks, not verified real-world accessibility. Do not enter personal information.</footer>
+<script type="module" src="./lab.mjs"></script>
+</body></html>
