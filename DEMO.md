@@ -1,6 +1,6 @@
 # Uncut demo runbook (target: 2:15)
 
-[Live rehearsal](https://doorway-rehearsal.amplify.app/) · [Captioned local demo](https://youtu.be/HRWUH6wJUFo)
+[Live rehearsal](https://doorway-rehearsal.amplify.app/) · [Captioned local demo](https://youtu.be/uPogr3_VqCY)
 
 This source snapshot is a local reference, not a certificate of the current
 hosted revision or current AWS usage.
